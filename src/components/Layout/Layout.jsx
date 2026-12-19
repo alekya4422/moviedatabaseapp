@@ -8,7 +8,7 @@ export default function Layout({ children }) {
       <main className="app-main container">{children}</main>
       <footer className="app-footer">
         <div className="container app-footer__inner">
-          <span>movieDB — Powered by TMDB API</span>
+          <span>Powered by TMDB API</span>
           <span>React • Redux Toolkit • React Router</span>
         </div>
       </footer>

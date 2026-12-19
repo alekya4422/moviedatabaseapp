@@ -15,8 +15,8 @@ function AppRoutes() {
           element={
             <MovieListPage
               category="popular"
-              title="Popular Movies"
-              subtitle="Discover the most talked-about films trending worldwide."
+              title="Trending Now"
+              subtitle="Discover the most talked-about films worldwide."
             />
           }
         />
@@ -25,8 +25,8 @@ function AppRoutes() {
           element={
             <MovieListPage
               category="topRated"
-              title="Top Rated Movies"
-              subtitle="Critically acclaimed and highest-rated cinema of all time."
+              title="Critically Acclaimed"
+              subtitle="Highest-rated cinema of all time."
             />
           }
         />
@@ -35,7 +35,7 @@ function AppRoutes() {
           element={
             <MovieListPage
               category="upcoming"
-              title="Upcoming Movies"
+              title="Coming Soon"
               subtitle="Fresh releases arriving in theaters soon."
             />
           }
