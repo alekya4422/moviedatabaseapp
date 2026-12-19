@@ -1,10 +1,12 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { BrowserRouter, Navigate, Route, Routes, useInRouterContext } from 'react-router-dom';
+import { store } from './store';
 import Layout from './components/Layout/Layout';
 import MovieListPage from './pages/MovieListPage';
 import SearchMoviesPage from './pages/SearchMoviesPage';
 import MovieDetailsPage from './pages/MovieDetailsPage';
 
-export default function App() {
+function AppRoutes() {
   return (
     <Layout>
       <Routes>
@@ -46,3 +48,13 @@ export default function App() {
   );
 }
 
+export default function App() {
+  const inRouter = useInRouterContext();
+  const content = (
+    <Provider store={store}>
+      <AppRoutes />
+    </Provider>
+  );
+
+  return inRouter ? content : <BrowserRouter>{content}</BrowserRouter>;
+}
