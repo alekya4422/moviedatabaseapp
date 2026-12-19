@@ -5,9 +5,11 @@ import './MovieCard.css';
 export default function MovieCard({ movie }) {
   const navigate = useNavigate();
   const posterUrl = getTmdbImageUrl(movie.poster_path, 'w500');
-  const hasVote = typeof movie.vote_average === 'number';
-  const badgeRating = hasVote && movie.vote_average > 0 ? movie.vote_average.toFixed(1) : 'NR';
-  const exactRating = hasVote ? movie.vote_average : 'NR';
+  const hasVote =
+    movie.vote_average !== undefined &&
+    movie.vote_average !== null &&
+    movie.vote_average !== '';
+  const ratingValue = hasVote ? movie.vote_average : 'NR';
 
   return (
     <article className="movie-card">
@@ -29,10 +31,6 @@ export default function MovieCard({ movie }) {
             <span>No Poster</span>
           </div>
         )}
-        <span className="movie-card__rating" aria-label={`Rating ${badgeRating}`}>
-          <span className="movie-card__star" aria-hidden="true">★</span>
-          <span>{badgeRating}</span>
-        </span>
       </div>
 
       <div className="movie-card__body">
@@ -42,7 +40,8 @@ export default function MovieCard({ movie }) {
         <div className="movie-card__meta">
           <span>{movie.release_date ? movie.release_date.slice(0, 4) : 'TBA'}</span>
           <span className="movie-card__rating-inline">
-            Rating: <span className="movie-card__rating-value">{exactRating}</span>
+            <span className="movie-card__star" aria-hidden="true">★ </span>
+            <span className="movie-card__rating-value">{ratingValue}</span>
           </span>
         </div>
         <button

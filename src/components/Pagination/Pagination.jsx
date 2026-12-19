@@ -6,10 +6,16 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
   const goToPage = (page) => {
     if (page < 1 || page > maxPages || page === currentPage) return;
     onPageChange(page);
-    try {
-      window.scrollTo?.({ top: 0, behavior: 'smooth' });
-    } catch {
-      // Ignore unimplemented scrollTo in test environments (e.g. JSDOM).
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.scrollTo === 'function' &&
+      !navigator.userAgent?.includes('jsdom')
+    ) {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        // Ignore scrollTo errors in restricted environments.
+      }
     }
   };
 

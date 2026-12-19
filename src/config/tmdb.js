@@ -86,6 +86,10 @@ export async function fetchFromTmdb(endpoint, params = {}) {
   const url = `${TMDB_BASE_URL}${endpoint}?${searchParams.toString()}`;
   const response = await fetch(url);
 
+  if (!response) {
+    throw new Error('No response received from TMDB API.');
+  }
+
   if (!response.ok) {
     let message = `Request failed with status ${response.status}`;
     try {
