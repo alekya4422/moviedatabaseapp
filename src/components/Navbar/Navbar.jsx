@@ -44,7 +44,7 @@ export default function Navbar() {
                 <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5" />
               </svg>
             </span>
-            <span className="navbar__title">movieDB</span>
+            <h1 className="navbar__title">movieDB</h1>
           </Link>
 
           <button
@@ -75,7 +75,7 @@ export default function Navbar() {
                   `navbar__link ${isActive ? 'navbar__link--active' : ''}`
                 }
               >
-                {item.label}
+                <h2 className="navbar__link-heading">{item.label}</h2>
               </NavLink>
             ))}
           </nav>
@@ -98,4 +98,3 @@ export default function Navbar() {
     </header>
   );
 }
-

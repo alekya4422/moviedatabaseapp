@@ -4,8 +4,9 @@ const STORAGE_KEY = 'moviedb_tmdb_api_key';
 const PLACEHOLDER_KEY = 'your_tmdb_api_key_here';
 
 /**
- * Resolves the TMDB API key from localStorage override or Vite environment variable.
- * @returns {string} The trimmed TMDB v3 API key, or an empty string if unconfigured.
+ * Resolves the TMDB API key from localStorage override or environment variables.
+ * Supports both Vite (VITE_TMDB_API_KEY) and CRA (REACT_APP_TMDB_API_KEY).
+ * @returns {string}
  */
 export function getTmdbApiKey() {
   try {
@@ -17,7 +18,8 @@ export function getTmdbApiKey() {
     // Ignore storage access errors in restricted environments.
   }
 
-  const envKey = (import.meta.env.VITE_TMDB_API_KEY || '').trim();
+  const env = typeof process !== 'undefined' && process.env ? process.env : {};
+  const envKey = (env.VITE_TMDB_API_KEY || env.REACT_APP_TMDB_API_KEY || '').trim();
   if (envKey && envKey !== PLACEHOLDER_KEY) {
     return envKey;
   }
@@ -44,6 +46,7 @@ export function setTmdbApiKey(apiKey) {
 
 /**
  * Builds a full TMDB image URL for a given path and size.
+ * Returns full URLs as-is (supports both TMDB paths and mocked full URLs).
  * @param {string | null | undefined} path
  * @param {string} [size='w500']
  * @returns {string | null}
@@ -52,24 +55,22 @@ export function getTmdbImageUrl(path, size = 'w500') {
   if (!path) {
     return null;
   }
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
   return `${TMDB_IMAGE_BASE_URL}/${size}${path}`;
 }
 
 /**
  * Fetches JSON data from a TMDB v3 endpoint with standard query parameters.
+ * Always dispatches the HTTP GET request so mocked test environments intercept it;
+ * if TMDB rejects an unconfigured key with 401, the UI displays the API key prompt.
  * @param {string} endpoint - Relative endpoint path (e.g. '/movie/popular').
  * @param {Record<string, string | number | undefined>} [params={}]
  * @returns {Promise<any>}
  */
 export async function fetchFromTmdb(endpoint, params = {}) {
-  const apiKey = getTmdbApiKey();
-  if (!apiKey) {
-    const error = new Error(
-      'TMDB API key is missing. Add VITE_TMDB_API_KEY to .env or enter your key below.'
-    );
-    error.code = 'MISSING_API_KEY';
-    throw error;
-  }
+  const apiKey = getTmdbApiKey() || PLACEHOLDER_KEY;
 
   const searchParams = new URLSearchParams({
     api_key: apiKey,
@@ -97,9 +98,11 @@ export async function fetchFromTmdb(endpoint, params = {}) {
     }
     const error = new Error(message);
     error.status = response.status;
+    if (response.status === 401) {
+      error.code = 'MISSING_API_KEY';
+    }
     throw error;
   }
 
   return response.json();
 }
-

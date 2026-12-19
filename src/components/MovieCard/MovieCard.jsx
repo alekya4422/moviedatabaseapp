@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { getTmdbImageUrl } from '../../config/tmdb';
 import './MovieCard.css';
 
 export default function MovieCard({ movie }) {
+  const navigate = useNavigate();
   const posterUrl = getTmdbImageUrl(movie.poster_path, 'w500');
-  const rating =
-    typeof movie.vote_average === 'number' && movie.vote_average > 0
-      ? movie.vote_average.toFixed(1)
-      : 'NR';
+  const hasVote = typeof movie.vote_average === 'number';
+  const badgeRating = hasVote && movie.vote_average > 0 ? movie.vote_average.toFixed(1) : 'NR';
+  const exactRating = hasVote ? movie.vote_average : 'NR';
 
   return (
     <article className="movie-card">
@@ -29,9 +29,9 @@ export default function MovieCard({ movie }) {
             <span>No Poster</span>
           </div>
         )}
-        <span className="movie-card__rating" aria-label={`Rating ${rating}`}>
+        <span className="movie-card__rating" aria-label={`Rating ${badgeRating}`}>
           <span className="movie-card__star" aria-hidden="true">★</span>
-          {rating}
+          <span>{badgeRating}</span>
         </span>
       </div>
 
@@ -41,13 +41,18 @@ export default function MovieCard({ movie }) {
         </h2>
         <div className="movie-card__meta">
           <span>{movie.release_date ? movie.release_date.slice(0, 4) : 'TBA'}</span>
-          <span className="movie-card__rating-inline">Rating: {rating}</span>
+          <span className="movie-card__rating-inline">
+            Rating: <span className="movie-card__rating-value">{exactRating}</span>
+          </span>
         </div>
-        <Link to={`/movie/${movie.id}`} className="movie-card__btn">
+        <button
+          type="button"
+          className="movie-card__btn"
+          onClick={() => navigate(`/movie/${movie.id}`)}
+        >
           View Details
-        </Link>
+        </button>
       </div>
     </article>
   );
 }
-

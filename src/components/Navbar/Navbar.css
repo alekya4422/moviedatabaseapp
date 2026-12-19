@@ -33,6 +33,13 @@
   flex-shrink: 0;
 }
 
+.navbar__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1;
+}
+
 .navbar__logo-mark {
   display: inline-flex;
   align-items: center;
@@ -79,6 +86,13 @@
   color: var(--text-secondary);
   transition: color var(--transition-fast), background var(--transition-fast);
   white-space: nowrap;
+}
+
+.navbar__link-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.2;
 }
 
 .navbar__link:hover {
