@@ -39,7 +39,11 @@ export default function MovieDetailsPage() {
 
   useEffect(() => {
     loadDetails();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      window.scrollTo?.({ top: 0, behavior: 'smooth' });
+    } catch {
+      // Ignore unimplemented scrollTo in test environments (e.g. JSDOM).
+    }
   }, [loadDetails]);
 
   if (status === 'loading' || status === 'idle') {

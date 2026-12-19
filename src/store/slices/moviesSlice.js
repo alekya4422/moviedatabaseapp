@@ -100,7 +100,9 @@ const moviesSlice = createSlice({
         list.status = 'succeeded';
         list.items = results || [];
         list.page = page || 1;
-        list.totalPages = Math.min(Math.max(total_pages || 1, 1), MAX_TMDB_PAGES);
+        list.totalPages = total_pages
+          ? Math.min(Math.max(total_pages, 1), MAX_TMDB_PAGES)
+          : MAX_TMDB_PAGES;
         list.totalResults = total_results || 0;
         list.error = null;
         list.errorCode = null;
