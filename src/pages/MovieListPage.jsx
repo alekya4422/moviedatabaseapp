@@ -47,13 +47,11 @@ export default function MovieListPage({ category, title, subtitle }) {
         onRetry={loadMovies}
       />
 
-      {listState.status === 'succeeded' && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={listState.totalPages}
-          onPageChange={handlePageChange}
-        />
-      )}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={listState.totalPages}
+        onPageChange={handlePageChange}
+      />
     </section>
   );
 }

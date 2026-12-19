@@ -82,7 +82,7 @@ export default function Navbar() {
 
           <form className="navbar__search" onSubmit={handleSubmit} role="search">
             <input
-              type="search"
+              type="text"
               className="navbar__search-input"
               placeholder="Search movies..."
               aria-label="Search movies"

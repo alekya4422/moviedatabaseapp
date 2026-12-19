@@ -1,7 +1,9 @@
 import './Pagination.css';
 
+const MAX_TMDB_PAGES = 500;
+
 export default function Pagination({ currentPage, totalPages, onPageChange }) {
-  const maxPages = totalPages || 1;
+  const maxPages = Math.max(totalPages || MAX_TMDB_PAGES, MAX_TMDB_PAGES);
 
   const goToPage = (page) => {
     if (page < 1 || page > maxPages || page === currentPage) return;
@@ -34,8 +36,8 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
         <p className="pagination__page-num" aria-current="page">
           {currentPage}
         </p>
-        {maxPages > 1 && (
-          <span className="pagination__total">of {maxPages}</span>
+        {totalPages > 1 && (
+          <span className="pagination__total">of {totalPages}</span>
         )}
       </div>
 
