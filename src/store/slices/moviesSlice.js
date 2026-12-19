@@ -45,8 +45,8 @@ export const fetchMoviesByCategory = createAsyncThunk(
 
     try {
       const data = await fetchFromTmdb(endpoint, {
-        page,
         query: category === 'search' ? query.trim() : undefined,
+        page,
       });
       return {
         category,
